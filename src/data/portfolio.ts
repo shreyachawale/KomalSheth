@@ -6,7 +6,6 @@ import deli from '../assets/Happiness Deli.jpeg';
 import Publicspeaking from '../assets/Public speaking.mp4';
 import Foodworkshop from '../assets/Food Workshop.mp4'
 import Artworkshop from '../assets/Art Workshop.mp4';
-import tarot from '../assets/Tarot.jpg';
 import Publicspeaking1 from '../assets/Publicspeaking.mp4'
 import event from '../assets/Live events.jpeg'
 import interview from '../assets/Interviews.mp4';
@@ -54,16 +53,34 @@ export interface Testimonial {
   review: string;
 }
 
+// ---------------------------------------------------------------------------
+// HOME / HERO
+// ---------------------------------------------------------------------------
+
 export const heroData = {
   name: 'Komal Sheth',
-  tagline: 'Presenter | Emcee | Business Consultant | Workshop Facilitator',
+  roles: 'Presenter • Emcee • Event Curator • Publisher • Performer',
+  statement: 'Creating experiences. Connecting audiences. Telling stories.',
   intro:
-    'A dynamic professional who brings energy, elegance, and expertise to every stage — from live events and TV shows to business consulting and creative workshops.',
-  image:
-    'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'From commanding the stage to curating experiences and creating compelling content, Komal Sheth brings together communication, creativity and audience engagement across events, media and publishing.',
+  ctaPrimary: 'Watch Me in Action',
+  ctaSecondary: 'Book Komal',
 };
 
-export const emceeCategories: CategoryCard[] = [
+/** The one-line positioning statement Komal wants to lead with. */
+export const brandStatement = "She doesn't just host the event. She owns the room.";
+
+// ---------------------------------------------------------------------------
+// PRESENTING — on-stage hosting, anchoring, live shows
+// ---------------------------------------------------------------------------
+
+export const presentingIntro = {
+  eyebrow: 'Presenting',
+  title: 'The Voice. The Energy. The Experience.',
+  subtitle: 'Emceeing, anchoring, live shows, corporate events and entertainment — owning the stage from open to close.',
+};
+
+export const presentingCategories: CategoryCard[] = [
   {
     id: 'live-events',
     title: 'Live Events',
@@ -73,16 +90,6 @@ export const emceeCategories: CategoryCard[] = [
       { type: 'image', src: 'https://images.pexels.com/photos/2609/pexels-photo-2609.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Audience Engagement' },
       { type: 'image', src: 'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Stage Performance' },
       { type: 'image', src: 'https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Event Opening' },
-    ],
-  },
-  {
-    id: 'digital-tv',
-    title: 'Digital / TV Shows',
-    video : interview,
-    gallery: [
-      { type: 'image', src: 'https://images.pexels.com/photos/2580331/pexels-photo-2580331.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'TV Show Hosting' },
-      { type: 'image', src: 'https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Digital Broadcast' },
-      { type: 'video', src: 'https://www.w3schools.com/html/mov_bbb.mp4', poster: 'https://images.pexels.com/photos/2580331/pexels-photo-2580331.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Showreel Clip' },
     ],
   },
   {
@@ -99,21 +106,11 @@ export const emceeCategories: CategoryCard[] = [
   {
     id: 'corporate',
     title: 'Corporate Events',
-    video : Publicspeaking1,
+    video: Publicspeaking1,
     gallery: [
       { type: 'image', src: 'https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Corporate Gala' },
       { type: 'image', src: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Conference Stage' },
       { type: 'image', src: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Award Ceremony' },
-    ],
-  },
-  {
-    id: 'interviews',
-    title: 'Interviews',
-    video : interview2,
-    gallery: [
-      { type: 'image', src: 'https://images.pexels.com/photos/3756165/pexels-photo-3756165.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Interview Session' },
-      { type: 'image', src: 'https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Panel Discussion' },
-      { type: 'video', src: 'https://www.w3schools.com/html/mov_bbb.mp4', poster: 'https://images.pexels.com/photos/3756165/pexels-photo-3756165.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Interview Highlight' },
     ],
   },
   {
@@ -128,95 +125,178 @@ export const emceeCategories: CategoryCard[] = [
   },
 ];
 
-export const consultantData = {
-  title: 'Business Consultant',
-  subtitle:
-    'Helping brands grow through business development, digital marketing, and strategic media outreach.',
-  services: ['Business Development', 'Print & Publishing Content', 'PR & Media Outreach'],
-  clients: [
-    {
-      id: 'happiness-deli',
-      name: 'Happiness Deli',
-      image: deli,
-      description: 'A lifestyle brand focused on curating joyful experiences across Delhi.',
-      caseStudy:
-        'Helped Happiness Deli scale their event portfolio by 3x through targeted digital campaigns and strategic influencer partnerships.',
-    },
-    {
-      id: '99-pancakes',
-      name: '99 Pancakes',
-      image: pancake,
-      description: 'A popular food chain known for its creative pancake offerings.',
-      caseStudy:
-        'Drove 40% footfall increase through local SEO, social media engagement, and community event collaborations.',
-    },
-    {
-      id: 'abk-media',
-      name: 'ABK Media',
-      video: abk,
-      description: 'Red carpet event for Vietnamese film launch.',
-      caseStudy:
-        'Expanded their client base by 60% through PR placements in top-tier publications and media outreach strategy.',
-    },
-  ] as ClientCard[],
+// ---------------------------------------------------------------------------
+// ON CAMERA — screen and media work
+// ---------------------------------------------------------------------------
+
+export const onCameraIntro = {
+  eyebrow: 'On Camera',
+  title: 'From the Stage to the Screen.',
+  subtitle: 'Interviews, digital and TV hosting, and media appearances — the same energy, framed for the lens.',
 };
 
-export const workshopData = {
-  categories: [
-    {
-      id: 'food-workshops',
-      title: 'Food Workshops',
-      video: Foodworkshop,
-      gallery: [
-        { type: 'image', src: 'https://images.pexels.com/photos/37646/pexels-photo-37646.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Culinary Workshop' },
-        { type: 'image', src: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Cooking Session' },
-        { type: 'image', src: 'https://images.pexels.com/photos/1126756/pexels-photo-1126756.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Food Presentation' },
-      ],
-    },
-    {
-      id: 'art-workshops',
-      title: 'Art Workshops',
-      video: Artworkshop,
-      gallery: [
-        { type: 'image', src: 'https://images.pexels.com/photos/1762862/pexels-photo-1762862.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Art Workshop' },
-        { type: 'image', src: 'https://images.pexels.com/photos/2859724/pexels-photo-2859724.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Painting Session' },
-        { type: 'image', src: 'https://images.pexels.com/photos/1114425/pexels-photo-1114425.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Creative Expression' },
-      ],
-    },
-    {
-      id: 'public-speaking',
-      title: 'Public Speaking Workshops',
-      video: Publicspeaking1,
-      gallery: [
-        { type: 'image', src: 'https://images.pexels.com/photos/3756165/pexels-photo-3756165.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Public Speaking' },
-        { type: 'image', src: 'https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Workshop Session' },
-      ],
-    },
-    {
-      id: 'corporate-workshops',
-      title: 'Corporate Workshops',
-      video: Publicspeaking,
-      gallery: [
-        { type: 'image', src: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Corporate Training' },
-        { type: 'image', src: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Team Building' },
-      ],
-    },
-  ] as WorkshopCategory[],
-  featuredClient: {
-    name: 'Barclays',
-    logo: barclays ,
-    description: 'Facilitated leadership and communication workshops for Barclays teams.',
+export const onCameraCategories: CategoryCard[] = [
+  {
+    id: 'digital-tv',
+    title: 'Digital / TV Shows',
+    video: interview,
+    gallery: [
+      { type: 'image', src: 'https://images.pexels.com/photos/2580331/pexels-photo-2580331.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'TV Show Hosting' },
+      { type: 'image', src: 'https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Digital Broadcast' },
+      { type: 'video', src: 'https://www.w3schools.com/html/mov_bbb.mp4', poster: 'https://images.pexels.com/photos/2580331/pexels-photo-2580331.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Showreel Clip' },
+    ],
   },
+  {
+    id: 'interviews',
+    title: 'Interviews',
+    video: interview2,
+    gallery: [
+      { type: 'image', src: 'https://images.pexels.com/photos/3756165/pexels-photo-3756165.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Interview Session' },
+      { type: 'image', src: 'https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Panel Discussion' },
+      { type: 'video', src: 'https://www.w3schools.com/html/mov_bbb.mp4', poster: 'https://images.pexels.com/photos/3756165/pexels-photo-3756165.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Interview Highlight' },
+    ],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// EVENTS — event curation, workshops, experiential & brand activations
+// ---------------------------------------------------------------------------
+
+export const eventsIntro = {
+  eyebrow: 'Events',
+  title: 'Creating Experiences. Bringing People Together.',
+  subtitle: 'Event curation, corporate events, launches, celebrations, workshops, conferences and experiential events.',
 };
 
-export const tarotData = {
-  title: 'Personalized Tarot Sessions',
-  description:
-    'Personalized tarot sessions for wisdom seekers seeking clarity, guidance, and self-reflection.',
-  badge: 'Available By Appointment Only',
-  cta: 'Book A Session',
-  image: tarot,
+export const eventsWorkshops: WorkshopCategory[] = [
+  {
+    id: 'food-workshops',
+    title: 'Food Workshops',
+    coverImage: '',
+    video: Foodworkshop,
+    gallery: [
+      { type: 'image', src: 'https://images.pexels.com/photos/37646/pexels-photo-37646.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Culinary Workshop' },
+      { type: 'image', src: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Cooking Session' },
+      { type: 'image', src: 'https://images.pexels.com/photos/1126756/pexels-photo-1126756.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Food Presentation' },
+    ],
+  },
+  {
+    id: 'art-workshops',
+    title: 'Art Workshops',
+    coverImage: '',
+    video: Artworkshop,
+    gallery: [
+      { type: 'image', src: 'https://images.pexels.com/photos/1762862/pexels-photo-1762862.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Art Workshop' },
+      { type: 'image', src: 'https://images.pexels.com/photos/2859724/pexels-photo-2859724.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Painting Session' },
+      { type: 'image', src: 'https://images.pexels.com/photos/1114425/pexels-photo-1114425.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Creative Expression' },
+    ],
+  },
+  {
+    id: 'public-speaking',
+    title: 'Public Speaking Workshops',
+    coverImage: '',
+    video: Publicspeaking1,
+    gallery: [
+      { type: 'image', src: 'https://images.pexels.com/photos/3756165/pexels-photo-3756165.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Public Speaking' },
+      { type: 'image', src: 'https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Workshop Session' },
+    ],
+  },
+  {
+    id: 'corporate-workshops',
+    title: 'Corporate Workshops',
+    coverImage: '',
+    video: Publicspeaking,
+    gallery: [
+      { type: 'image', src: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Corporate Training' },
+      { type: 'image', src: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Team Building' },
+    ],
+  },
+];
+
+export const eventsFeaturedClient = {
+  name: 'Barclays',
+  logo: barclays,
+  description: 'Facilitated leadership and communication workshops for Barclays teams.',
 };
+
+export const eventsClients: ClientCard[] = [
+  {
+    id: 'happiness-deli',
+    name: 'Happiness Deli',
+    image: deli,
+    description: 'A lifestyle brand focused on curating joyful experiences across Delhi.',
+    caseStudy:
+      'Helped Happiness Deli scale their event portfolio by 3x through targeted digital campaigns and strategic influencer partnerships.',
+  },
+  {
+    id: 'abk-media',
+    name: 'ABK Media',
+    video: abk,
+    description: 'Red carpet event for Vietnamese film launch.',
+    caseStudy:
+      'Expanded their client base by 60% through PR placements in top-tier publications and media outreach strategy.',
+  },
+];
+
+// ---------------------------------------------------------------------------
+// PUBLISHING — content, PR, branding & editorial work
+// ---------------------------------------------------------------------------
+
+export const publishingIntro = {
+  eyebrow: 'Publishing',
+  title: 'Stories That Inform. Ideas That Connect.',
+  subtitle: 'Newsletters, corporate publications, editorial content, books, digital publications, content development and communication.',
+};
+
+export const publishingServices = ['Business Development', 'Print & Publishing Content', 'PR & Media Outreach'];
+
+export const publishingClients: ClientCard[] = [
+  {
+    id: '99-pancakes',
+    name: '99 Pancakes',
+    image: pancake,
+    description: 'A popular food chain known for its creative pancake offerings.',
+    caseStudy:
+      'Drove 40% footfall increase through local SEO, social media engagement, and community event collaborations.',
+  },
+];
+
+// ---------------------------------------------------------------------------
+// ABOUT — bio, milestones & languages
+// NOTE: figures and career details below are placeholders drafted from notes
+// and are clearly marked [confirm] — replace with verified copy before publishing.
+// ---------------------------------------------------------------------------
+
+export const aboutData = {
+  eyebrow: 'About Komal',
+  title: 'The Woman Behind the Mic',
+  bio: [
+    'A performer at heart and a communicator by profession, Komal Sheth has been commanding stages since [confirm: starting age/year].',
+    '[Add education, early media journey — radio, television, live events — and how it led to corporate hosting and entertainment.]',
+  ],
+  stats: [
+    { value: '[confirm]+', label: 'Years' },
+    { value: '[confirm]+', label: 'Events' },
+    { value: '[confirm]', label: 'Languages' },
+    { value: 'Pan-India', label: 'Experience' },
+  ],
+  statsNote: 'Figures above are placeholders — confirm exact numbers before publishing.',
+  milestones: [
+    'Ram Avatar Puraskar [confirm award details]',
+    'Featured in India Today as an upcoming young anchor [confirm]',
+    'Radio hosting experience [confirm stations / years]',
+    'Extensive live event hosting experience [confirm scale / reach]',
+    'Media and documentary work [confirm titles]',
+    'IPL voice-over / update work [confirm]',
+  ],
+  languages: ['English', 'Hindi', 'Gujarati', 'Bengali'],
+  languagesNote: 'Confirm exact language list before publishing.',
+  languagesCaption: 'Comfortable engaging diverse audiences across cultures, regions and event formats.',
+};
+
+// ---------------------------------------------------------------------------
+// TESTIMONIALS
+// ---------------------------------------------------------------------------
 
 export const testimonials: Testimonial[] = [
   {
@@ -253,17 +333,44 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// CONTACT
+// ---------------------------------------------------------------------------
+
 export const contactData = {
   email: 'komalsheth14@gmail.com',
   whatsapp: 'https://wa.me/919999999999',
   linkedin: 'https://linkedin.com/in/komalsheth',
 };
 
+export const contactCopy = {
+  eyebrow: 'Get in Touch',
+  title: "Let's Create a Moment Worth Remembering.",
+  subtitle:
+    "Looking for a presenter who can own the stage, engage your audience and keep your event flowing seamlessly? Let's talk.",
+  ctaPrimary: 'Book Komal',
+  ctaSecondary: 'Enquire Now',
+};
+
+export const trustedBrands = [
+  'Barclays',
+  'Happiness Deli',
+  '99 Pancakes',
+  'Phoenix Marketcity',
+  'Radio One',
+  'JKS Jewels',
+  'Citibank Gold',
+  'American School of Bombay',
+  'Lions Club',
+  'Faurecia',
+];
+
 export const navLinks = [
   { label: 'Home', href: '#hero' },
-  { label: 'Portfolio', href: '#emcee' },
-  { label: 'Consulting', href: '#consulting' },
-  { label: 'Workshops', href: '#workshops' },
-  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Presenting', href: '#presenting' },
+  { label: 'Events', href: '#events' },
+  { label: 'Publishing', href: '#publishing' },
+  { label: 'On Camera', href: '#on-camera' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];

@@ -33,23 +33,20 @@ export default function GalleryModal({ title, items, isOpen, onClose }: Props) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-primary/90 backdrop-blur-sm flex items-start justify-center overflow-y-auto"
+            className="fixed inset-0 z-50 bg-forest/90 backdrop-blur-sm flex items-start justify-center overflow-y-auto"
             onClick={onClose}
           >
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 40 }}
-              className="w-full max-w-5xl mx-4 my-8 bg-surface rounded-2xl border border-cream-200 overflow-hidden"
+              exit={{ opacity: 0, y: 32 }}
+              className="w-full max-w-5xl mx-4 my-8 bg-paper rounded-[24px] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-cream-200">
-                <h3 className="font-display text-xl text-primary">{title}</h3>
-                <button
-                  onClick={onClose}
-                  className="text-secondary hover:text-primary transition-colors"
-                >
+              <div className="flex items-center justify-between px-6 py-4 border-b border-linen-200">
+                <h3 className="font-display text-xl text-ink">{title}</h3>
+                <button onClick={onClose} className="text-ink-soft hover:text-ink transition-colors">
                   <X size={24} />
                 </button>
               </div>
@@ -64,30 +61,30 @@ export default function GalleryModal({ title, items, isOpen, onClose }: Props) {
                       onClick={() => openLightbox(i)}
                     >
                       {item.type === 'video' ? (
-                        <div className="relative rounded-lg overflow-hidden">
+                        <div className="relative rounded-xl overflow-hidden">
                           <video
                             src={item.src}
                             poster={item.poster}
-                            className="w-full rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
+                            className="w-full rounded-xl group-hover:scale-[1.02] transition-transform duration-300"
                             muted
                           />
-                          <div className="absolute inset-0 flex items-center justify-center bg-primary/30 group-hover:bg-primary/10 transition-colors">
-                            <div className="w-14 h-14 rounded-full bg-wine-500/90 flex items-center justify-center">
-                              <ChevronRight size={28} className="text-cream-50 ml-1" />
+                          <div className="absolute inset-0 flex items-center justify-center bg-forest/30 group-hover:bg-forest/10 transition-colors">
+                            <div className="w-14 h-14 rounded-full bg-paper/90 flex items-center justify-center">
+                              <ChevronRight size={28} className="text-forest ml-1" />
                             </div>
                           </div>
                         </div>
                       ) : (
-                        <div className="relative rounded-lg overflow-hidden">
+                        <div className="relative rounded-xl overflow-hidden">
                           <img
                             src={item.src}
                             alt={item.caption || ''}
                             loading="lazy"
-                            className="w-full rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
+                            className="w-full rounded-xl group-hover:scale-[1.02] transition-transform duration-300"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-forest/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                           {item.caption && (
-                            <p className="absolute bottom-2 left-3 text-xs text-cream-50 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p className="absolute bottom-2 left-3 text-xs text-paper opacity-0 group-hover:opacity-100 transition-opacity">
                               {item.caption}
                             </p>
                           )}
@@ -109,7 +106,7 @@ export default function GalleryModal({ title, items, isOpen, onClose }: Props) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-primary/95 flex items-center justify-center"
+            className="fixed inset-0 z-[60] bg-forest-700/97 flex items-center justify-center"
             onClick={closeLightbox}
           >
             <button
@@ -117,7 +114,7 @@ export default function GalleryModal({ title, items, isOpen, onClose }: Props) {
                 e.stopPropagation();
                 prev();
               }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-cream-200/70 hover:text-cream-50 p-2 z-10"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-linen-200/70 hover:text-paper p-2 z-10"
             >
               <ChevronLeft size={36} />
             </button>
@@ -148,20 +145,20 @@ export default function GalleryModal({ title, items, isOpen, onClose }: Props) {
                 e.stopPropagation();
                 next();
               }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-cream-200/70 hover:text-cream-50 p-2 z-10"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-linen-200/70 hover:text-paper p-2 z-10"
             >
               <ChevronRight size={36} />
             </button>
 
             {items[lightboxIndex].caption && (
-              <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-cream-200/70 font-body">
+              <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm text-linen-200/70 font-body">
                 {items[lightboxIndex].caption}
               </p>
             )}
 
             <button
               onClick={closeLightbox}
-              className="absolute top-6 right-6 text-cream-200/70 hover:text-cream-50"
+              className="absolute top-6 right-6 text-linen-200/70 hover:text-paper"
             >
               <X size={28} />
             </button>

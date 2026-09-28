@@ -7,6 +7,7 @@ import {
   CalendarDays,
   ChevronDown,
 } from 'lucide-react';
+import Grain from './Grain';
 import happinessDeliLogo from '../assets/Happiness Deli.png';
 import heermanakLogo from '../assets/Heermanak.png';
 import radioOneLogo from '../assets/Radio one.png';
@@ -65,7 +66,7 @@ function getInitials(name: string): string {
 const RAW_CATEGORIES: RawCategory[] = [
   {
     title: 'Brand Strategy & PR',
-    icon: <Compass size={20} />,
+    icon: <Compass size={20} strokeWidth={1.5} />,
     subcategories: [
       'Personal & Business Branding',
       'Content Strategy & Publishing',
@@ -81,7 +82,7 @@ const RAW_CATEGORIES: RawCategory[] = [
   },
   {
     title: 'Website Content',
-    icon: <Globe size={20} />,
+    icon: <Globe size={20} strokeWidth={1.5} />,
     subcategories: ['Founder Stories & Company Narratives'],
     brandNames: [
       'Kalindi Kilachand & Associates',
@@ -92,7 +93,7 @@ const RAW_CATEGORIES: RawCategory[] = [
   },
   {
     title: 'Printing & Publishing',
-    icon: <BookOpen size={20} />,
+    icon: <BookOpen size={20} strokeWidth={1.5} />,
     subcategories: [
       'Coffee Table Book',
       'Writing and Editing',
@@ -105,7 +106,7 @@ const RAW_CATEGORIES: RawCategory[] = [
   },
   {
     title: 'Media Content',
-    icon: <Megaphone size={20} />,
+    icon: <Megaphone size={20} strokeWidth={1.5} />,
     subcategories: ['Speech, Presentation & Keynote Writing', 'Media Collab'],
     brands: [
       { name: 'Radio One', logo: radioOneLogo },
@@ -117,7 +118,7 @@ const RAW_CATEGORIES: RawCategory[] = [
   },
   {
     title: 'Events',
-    icon: <CalendarDays size={20} />,
+    icon: <CalendarDays size={20} strokeWidth={1.5} />,
     subcategories: [
       'Interviews & Internal Event Hosting / Podcast',
       'Communication Workshops',
@@ -154,11 +155,11 @@ const categories: Category[] = RAW_CATEGORIES.map((category, index) => ({
 }));
 
 const PALETTE = [
-  { bg: '#66755F', light: '#E7E9DA', dot: '#D9A94D' },
-  { bg: '#788664', light: '#EDF0E3', dot: '#E4BA5E' },
-  { bg: '#4F604C', light: '#E0E5D8', dot: '#CF9A42' },
-  { bg: '#8A7A51', light: '#F1EBD9', dot: '#D9A94D' },
-  { bg: '#536754', light: '#E4E9DD', dot: '#E1B65C' },
+  { bg: '#3A4C31', light: '#EDEDDD' },
+  { bg: '#465A3B', light: '#EDEDDD' },
+  { bg: '#2C3D25', light: '#EDEDDD' },
+  { bg: '#526644', light: '#EDEDDD' },
+  { bg: '#243521', light: '#EDEDDD' },
 ];
 
 export default function BrandBuilding() {
@@ -169,18 +170,20 @@ export default function BrandBuilding() {
   const palette = selected !== null ? PALETTE[selected % PALETTE.length] : PALETTE[0];
 
   return (
-    <section className="bg-bg py-20 px-4 sm:px-8 lg:px-16 font-serif">
-      <div className="max-w-7xl mx-auto mb-14">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-8 h-[2px] bg-wine-500 rounded-full" />
-          <p className="text-wine-400 uppercase tracking-[0.22em] text-xs font-sans font-semibold">
+    <section className="relative bg-forest py-20 md:py-28 px-5 sm:px-8 lg:px-12 overflow-hidden">
+      <Grain />
+      <div className="relative max-w-7xl mx-auto mb-14 text-center">
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <span className="h-px w-8 bg-linen-400" />
+          <p className="font-body text-xs font-semibold tracking-[0.25em] uppercase text-linen-300">
             Portfolio
           </p>
+          <span className="h-px w-8 bg-linen-400" />
         </div>
-        <h2 className="text-4xl sm:text-5xl font-bold text-primary leading-tight">
-          Brand Building <span className="text-gradient-wine">and more...</span>
+        <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-paper leading-[1.1]">
+          Brand building <span className="italic">and more</span>
         </h2>
-        <p className="mt-5 text-secondary font-sans text-base leading-relaxed max-w-2xl">
+        <p className="mt-5 font-body text-linen-200 text-base leading-relaxed max-w-2xl mx-auto">
           A curated selection of brands, individuals, and institutions shaped through strategy,
           storytelling, and creative content.
         </p>
@@ -195,10 +198,8 @@ export default function BrandBuilding() {
             <button
               key={category.id}
               onClick={() => setSelected(isActive ? null : category.id)}
-              className={`group relative rounded-2xl border-2 text-left transition-all duration-300 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
-                isActive
-                  ? 'border-transparent shadow-xl scale-[1.02]'
-                  : 'border-cream-300 bg-surface/95 hover:bg-surface hover:shadow-md hover:-translate-y-0.5'
+              className={`group relative rounded-2xl text-left transition-all duration-300 overflow-hidden focus:outline-none ${
+                isActive ? 'shadow-xl scale-[1.02]' : 'bg-paper hover:-translate-y-0.5'
               }`}
               style={isActive ? { backgroundColor: categoryPalette.bg } : undefined}
             >
@@ -214,14 +215,14 @@ export default function BrandBuilding() {
                   {category.icon}
                 </div>
                 <h3
-                  className="font-sans font-semibold text-sm leading-snug transition-colors duration-300"
-                  style={{ color: isActive ? '#fff' : '#263526' }}
+                  className="font-body font-semibold text-sm leading-snug transition-colors duration-300"
+                  style={{ color: isActive ? '#fff' : '#20291B' }}
                 >
                   {category.title}
                 </h3>
                 <p
-                  className="font-sans text-xs mt-1 transition-colors duration-300"
-                  style={{ color: isActive ? 'rgba(255,255,255,0.65)' : '#687863' }}
+                  className="font-body text-xs mt-1 transition-colors duration-300"
+                  style={{ color: isActive ? 'rgba(255,255,255,0.65)' : '#59674F' }}
                 >
                   {category.brands.length} brand{category.brands.length !== 1 ? 's' : ''}
                 </p>
@@ -244,8 +245,7 @@ export default function BrandBuilding() {
       {activeCategory && (
         <div
           key={activeCategory.id}
-          className="max-w-7xl mx-auto rounded-3xl overflow-hidden shadow-2xl animate-fade-in"
-          style={{ backgroundColor: '#F6F4E9' }}
+          className="max-w-7xl mx-auto rounded-[28px] overflow-hidden animate-fade-in bg-paper"
         >
           <div className="px-8 py-7 flex items-center gap-4" style={{ backgroundColor: palette.bg }}>
             <div
@@ -255,10 +255,10 @@ export default function BrandBuilding() {
               {activeCategory.icon}
             </div>
             <div>
-              <h3 className="text-white font-bold text-xl leading-tight font-sans">
+              <h3 className="text-white font-medium text-xl leading-tight font-display">
                 {activeCategory.title}
               </h3>
-              <p className="text-white/60 text-sm font-sans mt-0.5">
+              <p className="text-white/60 text-sm font-body mt-0.5">
                 {activeCategory.brands.length} brand
                 {activeCategory.brands.length !== 1 ? 's' : ''}
               </p>
@@ -267,21 +267,18 @@ export default function BrandBuilding() {
 
           <div className="px-8 py-8">
             <div className="mb-8">
-              <p
-                className="text-xs font-sans font-semibold uppercase tracking-widest mb-4"
-                style={{ color: palette.bg }}
-              >
+              <p className="text-xs font-body font-semibold uppercase tracking-widest mb-4 text-ink-soft">
                 Sub-categories
               </p>
               <div className="flex flex-wrap gap-2">
                 {activeCategory.subcategories.map((subcategory) => (
                   <span
                     key={subcategory.name}
-                    className="font-sans text-sm px-4 py-1.5 rounded-full border font-medium"
+                    className="font-body text-sm px-4 py-1.5 rounded-full border font-medium"
                     style={{
                       borderColor: `${palette.bg}40`,
                       color: palette.bg,
-                      backgroundColor: palette.light,
+                      backgroundColor: '#F2EDDD',
                     }}
                   >
                     {subcategory.name}
@@ -290,22 +287,19 @@ export default function BrandBuilding() {
               </div>
             </div>
 
-            <div className="h-px bg-cream-200 mb-8" />
+            <div className="h-px bg-linen-200 mb-8" />
 
             <div>
-              <p
-                className="text-xs font-sans font-semibold uppercase tracking-widest mb-4"
-                style={{ color: palette.bg }}
-              >
+              <p className="text-xs font-body font-semibold uppercase tracking-widest mb-4 text-ink-soft">
                 Brands
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {activeCategory.brands.map((brand) => (
                   <div
                     key={brand.name}
-                    className="flex items-center gap-3 rounded-2xl border border-cream-200 bg-cream-50 px-4 py-3"
+                    className="flex items-center gap-3 rounded-2xl border border-linen-200 bg-ivory px-4 py-3"
                   >
-                    <div className="w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden bg-white border border-cream-200 flex items-center justify-center">
+                    <div className="w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden bg-white border border-linen-200 flex items-center justify-center">
                       {brand.logo && !imgError[brand.name] ? (
                         <img
                           src={brand.logo}
@@ -324,7 +318,7 @@ export default function BrandBuilding() {
                         </div>
                       )}
                     </div>
-                    <span className="font-sans text-xs font-semibold text-ink leading-tight line-clamp-2">
+                    <span className="font-body text-xs font-semibold text-ink leading-tight line-clamp-2">
                       {brand.name}
                     </span>
                   </div>
@@ -337,7 +331,7 @@ export default function BrandBuilding() {
 
       {!activeCategory && (
         <div className="max-w-7xl mx-auto text-center py-6">
-          <p className="font-sans text-xs text-cream-300 uppercase tracking-widest">
+          <p className="font-body text-xs text-linen-300 uppercase tracking-widest">
             Select a category to explore brands
           </p>
         </div>

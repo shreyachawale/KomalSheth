@@ -10,13 +10,13 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #5D6B59;
-  color: #F8F6EC;
+  background-color: #F7F2E4;
+  color: #20291B;
 }
 
 ::selection {
-  background-color: #D9A94D;
-  color: #263526;
+  background-color: #212F1B;
+  color: #F7F2E4;
 }
 
 ::-webkit-scrollbar {
@@ -24,24 +24,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #5D6B59;
+  background: #F7F2E4;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D9A94D;
+  background: #212F1B;
   border-radius: 3px;
 }
 
 @layer utilities {
-  .text-gradient-wine {
-    background: linear-gradient(135deg, #F4D486 0%, #D9A94D 48%, #B77E31 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .text-balance {
+    text-wrap: balance;
   }
 }
-
-.bg-surface .text-primary { color: #263526; }
-.bg-surface .text-secondary { color: #566452; }
-.bg-surface input.text-primary,
-.bg-surface textarea.text-primary { color: #263526; }
