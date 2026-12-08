@@ -48,7 +48,7 @@ export default function BusinessConsultant() {
         </div>
 
         {/* Client showcase */}
-        {publishingClients.length > 0 && (
+        {/* {publishingClients.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -107,7 +107,7 @@ export default function BusinessConsultant() {
               ))}
             </div>
           </motion.div>
-        )}
+        )} */}
 
         {/* Brand & publishing portfolio explorer */}
         <motion.div

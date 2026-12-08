@@ -26,12 +26,11 @@ export default function App() {
         </div>
 
         <Highlights />
-        <PullQuote />
         <Capabilities />
         <EmceePortfolio />
         <CreativeWorkshops />
         <BusinessConsultant />
-        <OnCamera />
+        {/* <OnCamera /> */}
         <About />
         <Testimonials />
         <Contact />

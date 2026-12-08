@@ -59,7 +59,7 @@ export interface Testimonial {
 
 export const heroData = {
   name: 'Komal Sheth',
-  roles: 'Presenter • Emcee • Event Curator • Publisher • Performer',
+  roles: 'Presenter • Emcee • Event Curator • Publisher',
   statement: 'Creating experiences. Connecting audiences. Telling stories.',
   intro:
     'From commanding the stage to curating experiences and creating compelling content, Komal Sheth brings together communication, creativity and audience engagement across events, media and publishing.',
@@ -192,8 +192,8 @@ export const eventsWorkshops: WorkshopCategory[] = [
     ],
   },
   {
-    id: 'public-speaking',
-    title: 'Public Speaking Workshops',
+    id: 'decor',
+    title: 'Decor',
     coverImage: '',
     video: Publicspeaking1,
     gallery: [

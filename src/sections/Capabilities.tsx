@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import {
-  Mic2,
-  Tv,
+  Mic2,  Tv,
   Heart,
   TrendingUp,
   Newspaper,
@@ -15,9 +14,10 @@ const capabilities = [
   { icon: Tv, label: 'Digital & TV Shows', tone: 'gold' },
   { icon: Heart, label: 'Wedding Emceeing', tone: 'linen' },
   { icon: TrendingUp, label: 'Business Development', tone: 'paper' },
-  { icon: Newspaper, label: 'PR & Media Outreach', tone: 'linen' },
+  { icon: Newspaper, label: 'Publishing Services', tone: 'linen' },
   { icon: Users, label: 'Workshop Facilitation', tone: 'gold' },
   { icon: Star, label: 'Celebrity & HNI Events', tone: 'paper' },
+  { icon: Mic2, label: 'Voiceover/Dubbing', tone: 'gold' },
 ] as const;
 
 const TONE_CLASSES: Record<string, string> = {

@@ -10,20 +10,20 @@ import {
 
 const tiles = [
   {
-    id: 'presenting',
-    title: 'Presenting',
+    id: 'live show',
+    title: 'Live Show',
     image: presentingCategories[0]?.coverImage,
     video: presentingCategories[0]?.video,
   },
   {
-    id: 'events',
-    title: 'Events',
+    id: 'corporate events',
+    title: 'Corporate Events',
     image: eventsWorkshops[0]?.coverImage,
     video: eventsWorkshops[0]?.video,
   },
   {
-    id: 'publishing',
-    title: 'Publishing',
+    id: 'weddings',
+    title: 'Weddings',
     image: publishingClients[0]?.image,
     video: publishingClients[0]?.video,
   },
@@ -79,7 +79,6 @@ export default function Highlights() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              onClick={() => scrollTo(tile.id)}
               className="group cursor-pointer relative rounded-[28px] overflow-hidden aspect-[4/5]"
             >
               {tile.video ? (
@@ -106,7 +105,6 @@ export default function Highlights() {
               </span>
               <div className="absolute inset-0 p-5 flex items-end justify-between gap-3">
                 <h3 className="font-display text-lg text-paper leading-snug">{tile.title}</h3>
-                <ArrowButton variant="onImage" onClick={() => scrollTo(tile.id)} />
               </div>
             </motion.div>
           ))}

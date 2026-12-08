@@ -1,29 +1,38 @@
+
+import { eventsExplorerCategories } from '../data/eventsCategories';
+
 interface Props {
-  items: string[];
   variant?: 'onIvory' | 'onForest';
   speed?: number;
 }
 
-export default function Marquee({ items, variant = 'onIvory', speed = 32 }: Props) {
-  const track = [...items, ...items];
-  const textClass = variant === 'onIvory' ? 'text-ink-soft' : 'text-linen-200';
-  const dotClass = variant === 'onIvory' ? 'text-ink-soft/40' : 'text-linen-500/50';
+export default function Marquee({
+  speed = 32,
+}: Props) {
+  const brands =
+    eventsExplorerCategories.find(
+      (category) => category.id === 'events'
+    )?.brands ?? [];
+
+  const track = [...brands, ...brands];
 
   return (
-    <div className="overflow-hidden select-none" aria-hidden="false">
+    <div className="w-full overflow-hidden select-none">
       <div
-        className="flex w-max items-center gap-10 whitespace-nowrap animate-marquee"
+        className="flex w-max items-center gap-14 animate-marquee"
         style={{ animationDuration: `${speed}s` }}
       >
-        {track.map((item, i) => (
-          <span key={i} className="flex items-center gap-10">
-            <span
-              className={`font-display italic text-xl md:text-2xl tracking-wide ${textClass}`}
-            >
-              {item}
-            </span>
-            <span className={`text-sm ${dotClass}`}>&#9670;</span>
-          </span>
+        {track.map((brand, i) => (
+          <div
+            key={`${brand.name}-${i}`}
+            className="flex h-20 w-36 shrink-0 items-center justify-center md:w-44"
+          >
+            <img
+              src={brand.logo}
+              alt={brand.name}
+              className="max-h-14 max-w-full object-contain"
+            />
+          </div>
         ))}
       </div>
     </div>
